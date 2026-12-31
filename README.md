@@ -2,6 +2,8 @@
 
 O Corujal reúne bolsas, editais, eventos de extensão e notícias da UFC e das faculdades de Sobral e região, públicas e particulares, em uma página com cara de correio-coruja.
 
+**Site:** https://wesleymsqt.github.io/project-corujal/
+
 ## Como funciona
 
 - Uma GitHub Action lê as fontes todos os dias às 06:20 (horário de Fortaleza) e grava o resultado em `dados/itens.json`.
