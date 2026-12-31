@@ -1,0 +1,41 @@
+/* Corujal: página inicial */
+.viagem { position: relative; height: 330vh; }
+.viagem .palco { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.quadro { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; display: flex; align-items: center; pointer-events: none; }
+.quadro > .wrap > * { pointer-events: auto; }
+.chegada { align-items: flex-start; }
+.chegada .wrap { padding-top: 92px; }
+.chegada h1 { max-width: 11.5ch; font: 600 clamp(2.75rem, 11.5vw, 4.4rem)/.95 var(--titulo); text-shadow: 0 3px 0 #120c2b; }
+.chegada p { max-width: 35ch; margin-top: 14px; font-size: 1.18rem; font-weight: 600; line-height: 1.4; text-shadow: 0 1px 6px #120c2b; }
+.chegada .acoes { margin-top: 18px; }
+@media (min-width: 900px) {
+  .chegada { align-items: center; }
+  .chegada .wrap { padding-top: 40px; }
+  .chegada h1 { font-size: clamp(4rem, 6.6vw, 6.3rem); }
+  .chegada p { font-size: 1.35rem; margin-top: 20px; }
+  .chegada .acoes { margin-top: 28px; }
+}
+.trem { align-items: flex-start; visibility: hidden; }
+.trem .wrap { padding-top: 104px; }
+.trem .titulo { max-width: 15ch; text-shadow: 0 3px 0 #120c2b; }
+.portao { align-items: flex-end; padding-bottom: 34px; visibility: hidden; }
+.placar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.placar a { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px 16px; color: var(--claro); background: var(--noite-2); border-radius: 12px; box-shadow: 0 0 0 2.5px #120c2b, inset 0 -5px 0 var(--noite-3); text-decoration: none; font-weight: 700; line-height: 1.2; }
+.placar b { font: 600 clamp(2.6rem, 6vw, 4.2rem)/.85 var(--titulo); color: var(--lua); }
+@media (min-width: 900px) { .placar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .placar a { padding: 18px 22px 22px; font-size: 1.2rem; } }
+@media (hover: hover) { .placar a:hover { background: var(--noite-3); } }
+
+.parado .viagem, .sem-3d .viagem { height: auto; }
+.parado .viagem .palco, .sem-3d .viagem .palco { position: relative; height: auto; overflow: visible; }
+.parado .palco canvas { height: 100vh; }
+.parado .quadro, .sem-3d .quadro { position: relative; visibility: visible !important; opacity: 1 !important; transform: none !important; }
+.parado .trem, .sem-3d .trem { display: none; }
+.parado .portao, .sem-3d .portao { height: auto; padding-top: 30px; }
+@media (max-width: 899px) {
+  .sem-3d .viagem .palco { background: linear-gradient(transparent 100svh, #2b3a7c 100svh), url(castelo.svg) 89% calc(100svh - 400px) / auto 400px no-repeat, #241a55; }
+}
+
+.parte { padding-top: clamp(70px, 9vw, 112px); }
+.parte-topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 30px; margin-bottom: 28px; }
+.parte-topo a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: var(--lua); text-underline-offset: 4px; }
+.parte > .wrap > p { max-width: 62ch; margin-top: 12px; color: var(--suave); }

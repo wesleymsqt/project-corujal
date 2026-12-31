@@ -1,0 +1,13 @@
+{
+  "name": "corujal-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Daily collection of notices, grants, events and news for Corujal (run by GitHub Actions).",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "coletar": "node coletar.mjs",
+    "simular": "node coletar.mjs --simular",
+    "test": "node --test"
+  },
+  "dependencies": { "pdfjs-dist": "^6.5.438" }
+}

@@ -1,0 +1,42 @@
+# Busca diária das fontes de scripts/fontes.mjs. Não usa IA nem chave.
+name: Coletar notícias
+
+on:
+  schedule:
+    - cron: '20 9 * * *' # 06:20 em Fortaleza
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependências
+        run: npm install --prefix scripts --no-audit --no-fund
+      - name: Conferir as regras
+        run: npm test --prefix scripts
+      - name: Coletar
+        run: node scripts/coletar.mjs
+      - name: Gravar no repositório
+        run: |
+          git add dados/
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: collect data $(TZ=America/Fortaleza date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
