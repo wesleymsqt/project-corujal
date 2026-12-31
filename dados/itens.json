@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T16:20:38.243Z",
+ "atualizado": "2026-12-31T16:28:31.509Z",
  "fontes": [
   {
    "id": "ufc-sobral",
@@ -70,7 +70,7 @@
    "casa": "UNINTA",
    "nome": "UNINTA",
    "url": "https://uninta.edu.br/site/",
-   "ok": true,
+   "ok": false,
    "visto": "2026-12-31"
   },
   {
