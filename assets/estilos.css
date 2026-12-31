@@ -150,8 +150,16 @@ h2[tabindex]:focus { outline: none; }
 .fontes a:hover { text-decoration: underline; }
 .fontes i { width: 11px; height: 11px; flex: none; border-radius: 50%; background: #74d99a; }
 .fontes .falhou i { background: none; box-shadow: inset 0 0 0 3px #ff9a8d; }
-.rodape { margin-top: 90px; padding: 34px 0 44px; background: #120c2b; color: var(--suave); border-top: 6px solid var(--casa-1); box-shadow: 0 -5px 0 var(--casa-2); }
-.rodape .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; }
+.rodape { margin-top: 90px; padding: 26px 0 34px; background: #120c2b; color: var(--suave); border-top: 6px solid var(--casa-1); box-shadow: 0 -5px 0 var(--casa-2); }
+.rodape .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 0 26px; width: 100%; }
+.rodape nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--claro); font-weight: 700; text-decoration: none; }
+.credito { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--suave); text-decoration: none; }
+.credito-logo { height: 1.25rem; width: auto; flex: none; display: block; color: var(--claro); }
+@media (hover: hover) and (pointer: fine) {
+  .rodape nav a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .credito:hover { color: var(--claro); }
+}
 .rodape p { max-width: 62ch; }
 
 /* ---------- Palco 3D ---------- */
