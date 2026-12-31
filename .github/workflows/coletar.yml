@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - name: Instalar dependências
-        run: npm install --prefix scripts --no-audit --no-fund
+        run: npm ci --prefix scripts --no-audit --no-fund
       - name: Conferir as regras
         run: npm test --prefix scripts
       - name: Coletar
@@ -36,7 +36,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: collect data $(TZ=America/Fortaleza date +%Y-%m-%d)"
           for i in 1 2 3; do
-            git pull --rebase --quiet && git push && exit 0
+            git pull --rebase --autostash --quiet && git push && exit 0
             sleep $((i * 5))
           done
           exit 1

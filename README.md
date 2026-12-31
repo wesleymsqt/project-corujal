@@ -10,6 +10,7 @@ O Corujal reúne bolsas, editais, eventos de extensão e notícias da UFC e das 
 - A coleta não usa IA nem chave: lê a API pública do WordPress, RSS, páginas de lista e o texto de PDFs, e separa tudo por regras em `scripts/classificar.mjs`.
 - Prazo ou data que a página não informa fica em branco. O site mostra "Sem prazo informado".
 - Se uma fonte não abre, as outras continuam, e o rodapé do painel mostra qual falhou.
+- A UNINTA recusa acessos vindos do GitHub (erro 403). Para atualizar as notícias dela, rode `node scripts/coletar.mjs --so uninta` no seu computador e envie `dados/`.
 - O que você guarda, marca como inscrito ou dispensa fica só no seu navegador.
 - O site é estático, sem build e sem banco de dados. A cena 3D usa Three.js por CDN.
 
